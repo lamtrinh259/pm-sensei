@@ -5,6 +5,8 @@ import { geminiService, getApiKey } from '../services/gemini';
 import { useUserProgress } from '../context/UserProgressContext';
 import { Button, Card, ProgressBar, Badge } from '../components/UI';
 
+import ApiKeyInput from '../components/ApiKeyInput';
+
 export default function ScenarioView() {
    const { lessonId } = useParams(); // actually scenario ID e.g. "1.challenge"
    const navigate = useNavigate();
@@ -23,7 +25,7 @@ export default function ScenarioView() {
 
    const [answer, setAnswer] = useState('');
    const [isSubmitting, setIsSubmitting] = useState(false);
-   const [result, setResult] = useState(null); // { score, breakdown, feedback, suggestions }
+   const [result, setResult] = useState(null); // {score, breakdown, feedback, suggestions}
 
    const handleSubmit = async () => {
       if (answer.length < 50) {
@@ -56,6 +58,9 @@ export default function ScenarioView() {
 
    return (
       <div style={{ maxWidth: '800px', margin: '0 auto' }}>
+
+         <ApiKeyInput />
+
          {/* Header */}
          <div style={{ marginBottom: 'var(--spacing-lg)' }}>
             <Button variant="secondary" onClick={() => navigate(`/module/${module.id}`)} style={{ marginBottom: 'var(--spacing-md)', fontSize: '0.9rem' }}>
